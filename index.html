@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Advertisement Copy Generator</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      width: 420px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd5f5;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .output {
+      margin-top: 18px;
+      background: #eef2ff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #1e293b;
+      min-height: 60px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>AI Ad Copy Generator</h2>
+  <p>Create catchy ads in seconds</p>
+
+  <label>Product Name</label>
+  <input id="product" placeholder="e.g. Smart Water Bottle">
+
+  <label>Target Audience</label>
+  <input id="audience" placeholder="e.g. College students">
+
+  <button onclick="generateAd()">Generate Ad Copy</button>
+
+  <div class="output" id="result"></div>
+
+  <div class="footer">AI-powered content demo</div>
+</div>
+
+<script>
+  function generateAd() {
+    const product = document.getElementById("product").value;
+    const audience = document.getElementById("audience").value;
+    const result = document.getElementById("result");
+
+    if (!product || !audience) {
+      result.textContent = "Please enter both product name and target audience.";
+      return;
+    }
+
+const ads = [
+  `🔥 Discover ${product}!\n\nSpecially designed for ${audience}, ${product} brings unmatched quality, smart design, and everyday convenience.\n\n👉 Try ${product} today and experience the difference!`,
+
+  `✨ Meet the future with ${product}\n\nCreated exclusively for ${audience}, this product combines performance, style, and reliability in one perfect package.\n\n👉 Don’t miss out — upgrade now!`,
+
+  `🚀 Upgrade your lifestyle with ${product}\n\nTrusted by ${audience}, ${product} is built to deliver results that truly matter.\n\n👉 Get yours today and feel the change!`
+];
+
+
+    const adCopy = ads[Math.floor(Math.random() * ads.length)];
+    result.textContent = adCopy;
+  }
+</script>
+
+</body>
+</html>
